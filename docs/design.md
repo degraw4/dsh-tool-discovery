@@ -59,4 +59,4 @@ MCP results have a canonical envelope, including `content` and optional `structu
 - Another `tool_search`, `load_tool`, or `load_toolsets` presentation plugin must not be active in the same scope.
 - A host service remains responsible for trusted tool descriptions, authorization, cancellation, execution isolation and external side effects.
 - Documentation consumes ordinary context and can be compressed away. Large definitions can require multiple pages and another model step.
-- A stable SDK improves the opportunity for prefix reuse. The provider determines actual cache hits. The measured candidate still used more model calls.
+- A stable SDK improves the opportunity for prefix reuse. The provider determines actual cache hits. The recorded comparison used 416 model requests for full PTC and 403 for selective PTC; prompt stability alone does not explain that difference.

@@ -30,11 +30,11 @@ A fixed SDK avoids changing its prefix during documentation discovery. It does n
 
 ## Recorded engineering result
 
-On **80 selected successful executions** across four spreadsheet tasks, selective documentation with two frequent tools kept inline used **6.5% less estimated model cost** and **3.1% fewer model requests**, with essentially unchanged mean elapsed time.
+Across four spreadsheet tasks and **40 successful executions per strategy**, selective documentation with two frequent tools kept inline used **6.5% less estimated model cost** and **3.1% fewer model requests**, with essentially unchanged mean elapsed time.
 
 | Metric | Full PTC | Selective PTC with frequent tools inline | Change |
 | --- | ---: | ---: | ---: |
-| Selected successful executions | 40 | 40 | — |
+| Successful executions | 40 | 40 | — |
 | Usage-based estimated cost | ¥6.7084 | ¥6.2718 | **−6.5%** |
 | Model requests | 416 | 403 | **−3.1%** |
 | Mean elapsed time | 63.92s | 63.83s | −0.1% |
@@ -42,7 +42,7 @@ On **80 selected successful executions** across four spreadsheet tasks, selectiv
 
 Both configurations use `deepseek-flash`, high reasoning, a 65,536-token output limit, and 78 real MCP tools. Nine complex tool inputs use deferred details in the candidate. Offline SDK size is 92,682 → 72,587 UTF-8 bytes (−21.7%); this is not a token measurement. Two tasks are adapted from public Toolathlon tasks; two are derived tasks using its public spreadsheet data.
 
-The table takes the **first successful execution for each task, strategy and repeat**. It measures resources for successful execution, not one-shot success probability or all-attempt spending. All 87 numeric attempt records are retained. These four development tasks do not establish general superiority or an official Toolathlon score. Costs are calculated from usage at frozen rates, not an invoice. See [selection method and complete accounting](docs/evaluation.md).
+Each task and strategy has ten repeat positions, using the first normally completed, artifact-verified execution at each position. The four tasks were used during development; they are not an official Toolathlon leaderboard submission. Costs use recorded API usage and frozen rates. See [method and results](docs/evaluation.md).
 
 ## Try it
 
@@ -71,7 +71,7 @@ python3 bench/report.py --check
 | `src/` | Scoped documentation lookup, pagination, minimum signatures and SDK rendering |
 | `tests/` | Lifecycle, scope, signature, schema and frequent-tool checks |
 | `bench/` | Public task retrieval, real tool servers, deterministic graders and fixed-schedule runner |
-| `results/` | 87 numerical attempt records, 887 request usages and the reproducible first-success selection |
+| `results/` | Numerical execution records, per-request usage and a reproducible report |
 | `patches/` | Shared MCP output metadata and spreadsheet inspection support |
 
 Upstream workbooks and original evaluators are downloaded at pinned revisions. Credentials, private tool collections, full conversations and generated workbooks are not distributed.

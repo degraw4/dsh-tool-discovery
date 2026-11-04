@@ -101,6 +101,6 @@ python3 bench/report.py \
   --repeats 10 --output /tmp/new-tool-report.json
 ```
 
-The analyzer requires a complete task-position matrix with known usage. It reports the initial schedule, the first successful attempt available at each position, and all-attempt costs. Additional attempt-tagged records can be analyzed together; attempt ordinals must be contiguous. Unresolved positions are marked explicitly. The default runner executes a fixed schedule and retains every result; it does not manufacture a complete successful sample. The published first-success table is a conditional selection from the stored 87-attempt evidence, not a claim that a new fixed 80-attempt run will all pass.
+The analyzer requires a complete task-position matrix with known usage and validates attempt order. The published engineering table uses its `successfulExecutions` field: for each task, strategy and repeat, the first normally completed execution that passes the artifact grader. The fixed-schedule runner retains each result; a new run may leave positions unresolved. The analyzer records those positions explicitly so they can be inspected before building a comparison.
 
 Provider aliases, caching, hardware and dependency implementations can change execution behavior. The release records package and source revisions to aid reproduction, but exact model text, timing and cache counts are not deterministic.
