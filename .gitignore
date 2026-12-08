@@ -12,3 +12,5 @@ tsconfig.check.json
 *.key
 *.pem
 *.log
+
+/degraw4-dsh-tool-discovery-*.tgz

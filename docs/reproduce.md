@@ -40,6 +40,17 @@ npm run build
 
 Bootstrap reuses the pinned checkout's development dependencies through local symlinks. It writes ignored runtime paths and TypeScript configurations; it does not edit DSH. `DSH_NODE_BIN` can select another compatible Node executable. The build generates `lib/tool-docs.mjs` and a documented MCP adapter in `lib/mcp-client-documented.mjs`.
 
+To build the native bundle and smoke-test the tarball with a compatible installed
+`dsh` and `pnpm` on PATH:
+
+```bash
+npm run pack:bundle
+npm run smoke:bundle -- ./degraw4-dsh-tool-discovery-0.2.1.tgz
+```
+
+This uses a disposable DSH home and no model calls. The tarball includes the
+tool documentation plugin and its profile patch, not the optional MCP adapter.
+
 ## 3. Prepare public task material and tool servers
 
 Ensure `uv` and `bwrap` are on `PATH`:

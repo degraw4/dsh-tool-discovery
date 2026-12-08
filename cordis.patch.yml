@@ -1,0 +1,12 @@
+# This bundle uses the native TypeScript PTC runtime. It replaces only the
+# tools row's presentation setting in the compatible base/headless profile.
+- id: tools
+  config:
+    mode: ptc
+
+- insert:
+    - id: tool-documentation
+      name: '@degraw4/dsh-tool-discovery/tool-docs'
+      config:
+        presentation: selective
+        deferSchemaBytes: 1024

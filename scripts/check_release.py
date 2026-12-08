@@ -15,6 +15,7 @@ TOP = {
     "README.zh.md",
     "THIRD_PARTY_NOTICES.md",
     "package.json",
+    "cordis.patch.yml",
     "tsconfig.json",
     "vitest.config.ts",
 }

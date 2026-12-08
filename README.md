@@ -6,6 +6,22 @@ A plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
 
 [中文](README.zh.md) · [Design](docs/design.md) · [Evaluation](docs/evaluation.md) · [Reproduce](docs/reproduce.md)
 
+## One-command install
+
+With DSH `0.2.1-alpha.2` and pnpm on PATH, install the prebuilt bundle directly from GitHub:
+
+```bash
+dsh plugin --profile headless add https://raw.githubusercontent.com/degraw4/dsh-tool-discovery/bundle-v0.2.1/dist/degraw4-dsh-tool-discovery-0.2.1.tgz
+```
+
+The bundle enables TypeScript PTC with selective tool documentation in that
+profile only. Do not combine it with a manual `tool-documentation` overlay or
+another tool presentation plugin. No credentials are required to install.
+Check the loaded layer with `dsh --profile headless --dump-config`; uninstall
+with `dsh plugin --profile headless remove @degraw4/dsh-tool-discovery`.
+Profiles other than headless have not been verified. The optional MCP adapter
+is still available from a source build and is not included in this bundle.
+
 ## How it works
 
 1. Small schemas and tools listed in `alwaysInline` keep complete parameters in the SDK.
@@ -46,7 +62,7 @@ Each task and strategy has ten repeat positions, using the first normally comple
 
 ## Try it
 
-This source release is not published to npm. Use a built DSH checkout at `d743267388641bc76f17c45ce8b4c231aed1d32c`:
+To build from source instead, use a built DSH checkout at `d743267388641bc76f17c45ce8b4c231aed1d32c`:
 
 ```bash
 node scripts/bootstrap.mjs /path/to/deepseek-harness

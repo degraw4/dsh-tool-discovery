@@ -39,6 +39,20 @@ alwaysInline:
 
 每个任务、每种策略设10个重复位置，按执行顺序采用首次正常结束且通过产物验收的记录，具体方法见[评测报告](docs/evaluation.md)。这4项任务用于开发回归，不作为官方榜单成绩；费用由API用量按固定单价折算。
 
+## 一条命令安装
+
+已有 DSH `0.2.1-alpha.2`，且 `pnpm` 在 PATH 中时，可以直接从 GitHub 安装预编译包：
+
+```bash
+dsh plugin --profile headless add https://raw.githubusercontent.com/degraw4/dsh-tool-discovery/bundle-v0.2.1/dist/degraw4-dsh-tool-discovery-0.2.1.tgz
+```
+
+安装不需要 API Key。包只在所选 profile 启用 TypeScript PTC 和渐进工具说明。
+不要与手写的 `tool-documentation` overlay 或其他工具展示插件同时使用。
+用 `dsh --profile headless --dump-config` 查看配置；卸载命令为
+`dsh plugin --profile headless remove @degraw4/dsh-tool-discovery`。
+其他 profile 尚未验证。可选 MCP 适配器仍可从源码构建，不包含在安装包中。
+
 ## 使用与复现
 
 本仓库提供源代码，尚未发布npm包。使用固定版本DSH后构建：
